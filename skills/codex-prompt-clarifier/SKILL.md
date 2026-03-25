@@ -91,12 +91,15 @@ Original prompt:
 Run Codex (always use most powerful model with maximum reasoning):
 
 ```bash
+# Set skill_dir to wherever this skill is installed
+skill_dir="$HOME/.agents/skills/codex-prompt-clarifier"
+
 codex exec \
   -c model='"gpt-5.3-codex"' \
   -c model_reasoning_effort='"xhigh"' \
   --sandbox read-only \
   --ephemeral \
-  --output-schema "$HOME/.agents/skills/codex-prompt-clarifier/references/codex-prompt-schema.json" \
+  --output-schema "$skill_dir/references/codex-prompt-schema.json" \
   -o "$output_file" \
   - < "$prompt_file" \
   > /dev/null 2>"$stderr_log"
