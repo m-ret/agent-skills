@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "improved_prompt": {
+      "type": "string",
+      "description": "The rewritten, unambiguous version of the original prompt"
+    },
+    "changes_made": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Specific improvements made to the prompt"
+    },
+    "ambiguities_resolved": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each ambiguity that was unclear in the original"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0-1 confidence that improved prompt preserves original intent"
+    }
+  },
+  "required": ["improved_prompt", "changes_made", "ambiguities_resolved", "confidence"],
+  "additionalProperties": false
+}
